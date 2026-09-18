@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
+import { IonContent, IonItem, IonInput, IonButton } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  imports: [IonContent, IonItem, IonInput, IonButton, FormsModule],
 })
 export class HomePage {
+
+  username = '';
+  password = '';
+
   constructor() {}
+
+  onLogin() {
+    console.log('Usuario:', this.username);
+    console.log('Contraseña:', this.password);
+  }
+
 }
