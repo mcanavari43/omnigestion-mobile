@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonContent, IonItem, IonInput, IonButton } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
+import { Auth } from '../core/auth';
 
 @Component({
   selector: 'app-home',
@@ -12,12 +13,22 @@ export class HomePage {
 
   username = '';
   password = '';
+  errorMessage = '';
 
-  constructor() {}
+  constructor(private auth: Auth) {}
 
   onLogin() {
-    console.log('Usuario:', this.username);
-    console.log('Contraseña:', this.password);
+    console.log('CLICK DETECTADO');
+    this.auth.login(this.username, this.password).subscribe({
+      next: (user) => {
+        console.log('Login exitoso:', user);
+        this.errorMessage = '';
+      },
+      error: (err) => {
+        console.error('Error de login:', err);
+        this.errorMessage = 'Usuario o contraseña incorrectos';
+      }
+    });
   }
 
 }
