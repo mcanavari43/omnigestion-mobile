@@ -6,8 +6,10 @@ export interface Stock {
   id: number;
   productId: number;
   productName: string;
+  productImage: string;
   currentQuantity: number;
   minimumQuantity: number;
+
 }
 
 @Injectable({
