@@ -1,0 +1,18 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Stock</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <ion-item *ngFor="let stock of stockList">
+      <ion-label>
+        <h2>{{ stock.productName }}</h2>
+      </ion-label>
+      <ion-badge [color]="stock.currentQuantity <= stock.minimumQuantity ? 'danger' : 'success'" slot="end">
+        {{ stock.currentQuantity }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+</ion-content>

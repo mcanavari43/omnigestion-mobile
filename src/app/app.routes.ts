@@ -10,4 +10,8 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path: 'stock',
+    loadComponent: () => import('./stock/stock.page').then( m => m.StockPage)
+  },
 ];

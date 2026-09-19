@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonContent, IonItem, IonInput, IonButton } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../core/auth';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -15,14 +16,14 @@ export class HomePage {
   password = '';
   errorMessage = '';
 
-  constructor(private auth: Auth) {}
+  constructor(private auth: Auth, private router: Router) {}
 
   onLogin() {
-    console.log('CLICK DETECTADO');
     this.auth.login(this.username, this.password).subscribe({
       next: (user) => {
         console.log('Login exitoso:', user);
         this.errorMessage = '';
+        this.router.navigate(['/stock']);
       },
       error: (err) => {
         console.error('Error de login:', err);
