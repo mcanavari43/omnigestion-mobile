@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 
 export interface User {
   id: number;
@@ -21,7 +21,11 @@ export class Auth {
   constructor(private http: HttpClient) { }
 
   login(username: string, password: string): Observable<User> {
-    return this.http.post<User>(`${this.apiUrl}/login`, { username, password });
+    return this.http.post<User>(`${this.apiUrl}/login`, { username, password }).pipe(
+      tap(user => {
+        this.currentUser = user;
+      })
+    );
   }
 
 }
