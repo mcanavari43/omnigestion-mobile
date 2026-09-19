@@ -53,4 +53,10 @@ export class ExpenseService {
     return this.http.get<string[]>(`${this.apiUrl}/categories/suggest?q=${query}`, { headers: this.getHeaders() });
   }
 
+  uploadReceipt(id: number, file: File): Observable<Expense> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<Expense>(`${this.apiUrl}/${id}/receipt`, formData, { headers: this.getHeaders() });
+  }
+
 }

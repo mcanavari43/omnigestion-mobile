@@ -15,6 +15,7 @@ export class ExpensesPage implements OnInit {
   expenses: Expense[] = [];
   showForm = false;
   newExpense: Partial<Expense> = {};
+  selectedFile: File | null = null;
 
   constructor(
     private expenseService: ExpenseService,
@@ -23,6 +24,11 @@ export class ExpensesPage implements OnInit {
 
   ngOnInit() {
     this.loadExpenses();
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.selectedFile = input.files?.[0] ?? null;
   }
 
   loadExpenses() {
@@ -45,9 +51,23 @@ export class ExpensesPage implements OnInit {
 
   saveExpense() {
     this.expenseService.create(this.newExpense).subscribe({
-      next: () => {
-        this.closeForm();
-        this.loadExpenses();
+      next: (created) => {
+        if (this.selectedFile && created.id) {
+          this.expenseService.uploadReceipt(created.id, this.selectedFile).subscribe({
+            next: () => {
+              this.closeForm();
+              this.loadExpenses();
+            },
+            error: (err) => {
+              console.error('Error al subir comprobante:', err);
+              this.closeForm();
+              this.loadExpenses();
+            }
+          });
+        } else {
+          this.closeForm();
+          this.loadExpenses();
+        }
       },
       error: (err) => console.error('Error al crear gasto:', err)
     });

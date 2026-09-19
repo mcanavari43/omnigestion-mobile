@@ -34,6 +34,10 @@
         <ion-item>
           <ion-input label="Categoría" labelPlacement="floating" [(ngModel)]="newExpense.category"></ion-input>
         </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Foto del comprobante</ion-label>
+          <input type="file" accept="image/*" capture="environment" (change)="onFileSelected($event)" />
+        </ion-item>
 
         <ion-button expand="block" (click)="closeForm()" color="medium">Cancelar</ion-button>
         <ion-button expand="block" (click)="saveExpense()">Guardar</ion-button>
