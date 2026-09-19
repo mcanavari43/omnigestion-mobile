@@ -11,7 +11,22 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'stock',
-    loadComponent: () => import('./stock/stock.page').then( m => m.StockPage)
+    path: 'tabs',
+    loadComponent: () => import('./tabs/tabs.page').then((m) => m.TabsPage),
+    children: [
+      {
+        path: 'stock',
+        loadComponent: () => import('./stock/stock.page').then(m => m.StockPage)
+      },
+      {
+        path: 'expenses',
+        loadComponent: () => import('./expenses/expenses.page').then(m => m.ExpensesPage)
+      },
+      {
+        path: '',
+        redirectTo: 'stock',
+        pathMatch: 'full'
+      },
+    ]
   },
 ];

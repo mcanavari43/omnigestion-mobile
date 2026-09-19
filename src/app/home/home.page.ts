@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { IonContent, IonItem, IonInput, IonButton } from '@ionic/angular';
+import { IonContent, IonItem, IonInput, IonButton, IonText } from '@ionic/angular';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../core/auth';
 import { Router } from '@angular/router';
@@ -8,7 +9,7 @@ import { Router } from '@angular/router';
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonContent, IonItem, IonInput, IonButton, FormsModule],
+  imports: [IonContent, IonItem, IonInput, IonButton, IonText, CommonModule, FormsModule],
 })
 export class HomePage {
 
@@ -23,7 +24,7 @@ export class HomePage {
       next: (user) => {
         console.log('Login exitoso:', user);
         this.errorMessage = '';
-        this.router.navigate(['/stock']);
+        this.router.navigate(['/tabs/stock']);
       },
       error: (err) => {
         console.error('Error de login:', err);
