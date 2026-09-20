@@ -15,7 +15,7 @@ export interface User {
 })
 export class Auth {
 
-  private apiUrl = 'http://localhost:8080/api/users';
+  private apiUrl = 'http://10.0.2.2:8080/api/users';
   currentUser: User | null = null;
 
   constructor(private http: HttpClient) { }

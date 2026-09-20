@@ -16,8 +16,7 @@ export interface Expense {
 })
 export class ExpenseService {
 
-  private apiUrl = 'http://localhost:8080/api/expenses';
-
+  private apiUrl = 'http://10.0.2.2:8080/api/expenses';
   constructor(private http: HttpClient, private auth: Auth) { }
 
   private getHeaders(): HttpHeaders {
