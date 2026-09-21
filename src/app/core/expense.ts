@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Auth } from './auth';
+import { environment } from '../../environments/environment';
 
 export interface Expense {
   id: number;
@@ -16,7 +17,8 @@ export interface Expense {
 })
 export class ExpenseService {
 
-  private apiUrl = 'http://10.0.2.2:8080/api/expenses';
+  private apiUrl = `${environment.apiUrl}/expenses`;
+
   constructor(private http: HttpClient, private auth: Auth) { }
 
   private getHeaders(): HttpHeaders {

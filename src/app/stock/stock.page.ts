@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBadge } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { StockService, Stock } from '../core/stock';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-stock',
@@ -12,6 +13,7 @@ import { StockService, Stock } from '../core/stock';
 export class StockPage implements OnInit {
 
   stockList: Stock[] = [];
+  imageBaseUrl = environment.apiUrl.replace('/api', '/uploads/products');
 
   constructor(
     private stockService: StockService,

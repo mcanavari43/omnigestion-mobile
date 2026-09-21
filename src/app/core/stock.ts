@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Stock {
   id: number;
@@ -17,7 +18,7 @@ export interface Stock {
 })
 export class StockService {
 
-  private apiUrl = 'http://10.0.2.2:8080/api/stock';
+  private apiUrl = `${environment.apiUrl}/stock`;
 
   constructor(private http: HttpClient) { }
 
