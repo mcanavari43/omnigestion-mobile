@@ -9,6 +9,7 @@ export interface User {
   username: string;
   role: string;
   active: boolean;
+  token?: string;
 }
 
 @Injectable({
@@ -27,6 +28,10 @@ export class Auth {
         this.currentUser = user;
       })
     );
+  }
+
+  getToken(): string {
+    return this.currentUser?.token ?? '';
   }
 
 }
