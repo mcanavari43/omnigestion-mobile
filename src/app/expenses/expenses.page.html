@@ -34,13 +34,13 @@
         <ion-item>
           <ion-input label="Categoría" labelPlacement="floating" [(ngModel)]="newExpense.category"></ion-input>
         </ion-item>
-        <ion-item>
+        <div class="camera-field">
           <ion-label position="stacked">Comprobante</ion-label>
           <label class="camera-btn">
             📷 Tomar Foto
             <input type="file" accept="image/*" capture="environment" (change)="onFileSelected($event)" hidden />
           </label>
-        </ion-item>
+        </div>
 
         <ion-button expand="block" (click)="closeForm()" color="medium">Cancelar</ion-button>
         <ion-button expand="block" (click)="saveExpense()">Guardar</ion-button>

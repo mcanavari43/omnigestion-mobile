@@ -1,9 +1,20 @@
+.camera-field {
+  padding: 12px 16px;
+
+  ion-label {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+
 .camera-btn {
   display: block;
+  width: 100%;
+  box-sizing: border-box;
   padding: 12px;
   background: var(--ion-color-primary);
   color: white;
   border-radius: 6px;
   text-align: center;
-  margin-top: 8px;
+  cursor: pointer;
 }
