@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonButton, IonInput, IonModal } from '@ionic/angular';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonButton, IonInput, IonModal, IonText } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ExpenseService, Expense } from '../core/expense';
@@ -8,7 +8,7 @@ import { ExpenseService, Expense } from '../core/expense';
   selector: 'app-expenses',
   templateUrl: './expenses.page.html',
   styleUrls: ['./expenses.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonButton, IonInput, IonModal, CommonModule, FormsModule],
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonButton, IonInput, IonModal, IonText, CommonModule, FormsModule],
 })
 export class ExpensesPage implements OnInit {
 
@@ -16,6 +16,8 @@ export class ExpensesPage implements OnInit {
   showForm = false;
   newExpense: Partial<Expense> = {};
   selectedFile: File | null = null;
+  savedExpenseId: number | null = null;
+  errorMessage = '';
 
   constructor(
     private expenseService: ExpenseService,
@@ -42,6 +44,9 @@ export class ExpensesPage implements OnInit {
 
   openForm() {
     this.newExpense = {};
+    this.selectedFile = null;
+    this.savedExpenseId = null;
+    this.errorMessage = '';
     this.showForm = true;
   }
 
@@ -50,26 +55,41 @@ export class ExpensesPage implements OnInit {
   }
 
   saveExpense() {
+    this.errorMessage = '';
+    // The expense was already created and only its receipt failed: retry the upload only
+    if (this.savedExpenseId) {
+      if (this.selectedFile) {
+        this.uploadReceipt(this.savedExpenseId, this.selectedFile);
+      } else {
+        this.closeForm();
+      }
+      return;
+    }
     this.expenseService.create(this.newExpense).subscribe({
       next: (created) => {
         if (this.selectedFile && created.id) {
-          this.expenseService.uploadReceipt(created.id, this.selectedFile).subscribe({
-            next: () => {
-              this.closeForm();
-              this.loadExpenses();
-            },
-            error: (err) => {
-              console.error('Error al subir comprobante:', err);
-              this.closeForm();
-              this.loadExpenses();
-            }
-          });
+          this.uploadReceipt(created.id, this.selectedFile);
         } else {
           this.closeForm();
           this.loadExpenses();
         }
       },
       error: (err) => console.error('Error al crear gasto:', err)
+    });
+  }
+
+  private uploadReceipt(expenseId: number, file: File) {
+    this.expenseService.uploadReceipt(expenseId, file).subscribe({
+      next: () => {
+        this.closeForm();
+        this.loadExpenses();
+      },
+      error: (err) => {
+        this.savedExpenseId = expenseId;
+        this.errorMessage = err.error?.message ?? 'No se pudo subir el comprobante';
+        this.cdr.detectChanges();
+        this.loadExpenses();
+      }
     });
   }
 

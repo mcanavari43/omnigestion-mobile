@@ -27,7 +27,7 @@ export class StockService {
   }
 
   adjustStock(productId: number, type: string, quantity: number, reason: string): Observable<Stock> {
-    return this.http.post<Stock>(`${this.apiUrl}/${productId}/movements?type=${type}&quantity=${quantity}&reason=${encodeURIComponent(reason)}`, {});
+    return this.http.post<Stock>(`${this.apiUrl}/${productId}/movements?type=${encodeURIComponent(type)}&quantity=${quantity}&reason=${encodeURIComponent(reason)}`, {});
   }
 
 }

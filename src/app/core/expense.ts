@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Auth } from './auth';
 import { environment } from '../../environments/environment';
 
 export interface Expense {
@@ -19,45 +18,40 @@ export class ExpenseService {
 
   private apiUrl = `${environment.apiUrl}/expenses`;
 
-  constructor(private http: HttpClient, private auth: Auth) { }
-
-  private getHeaders(): HttpHeaders {
-    const userId = this.auth.currentUser?.id ?? 0;
-    return new HttpHeaders().set('X-User-Id', userId.toString());
-  }
+  constructor(private http: HttpClient) { }
 
   getAll(category?: string, fromDate?: string, toDate?: string): Observable<Expense[]> {
     let params = '';
-    if (category) params += `category=${category}&`;
-    if (fromDate) params += `fromDate=${fromDate}&`;
-    if (toDate) params += `toDate=${toDate}&`;
-    return this.http.get<Expense[]>(`${this.apiUrl}?${params}`, { headers: this.getHeaders() });
+    if (category) params += `category=${encodeURIComponent(category)}&`;
+    if (fromDate) params += `fromDate=${encodeURIComponent(fromDate)}&`;
+    if (toDate) params += `toDate=${encodeURIComponent(toDate)}&`;
+    return this.http.get<Expense[]>(`${this.apiUrl}?${params}`);
   }
 
   create(expense: Partial<Expense>): Observable<Expense> {
-    return this.http.post<Expense>(this.apiUrl, expense, { headers: this.getHeaders() });
+    return this.http.post<Expense>(this.apiUrl, expense);
   }
 
   update(id: number, expense: Partial<Expense>): Observable<Expense> {
-    return this.http.put<Expense>(`${this.apiUrl}/${id}`, expense, { headers: this.getHeaders() });
+    return this.http.put<Expense>(`${this.apiUrl}/${id}`, expense);
   }
 
   delete(id: number, reason: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}?reason=${encodeURIComponent(reason)}`, { headers: this.getHeaders() });
+    return this.http.delete<void>(`${this.apiUrl}/${id}?reason=${encodeURIComponent(reason)}`);
   }
 
   getSummary(): Observable<{ [category: string]: number }> {
-    return this.http.get<{ [category: string]: number }>(`${this.apiUrl}/summary`, { headers: this.getHeaders() });
+    return this.http.get<{ [category: string]: number }>(`${this.apiUrl}/summary`);
   }
 
   suggestCategories(query: string): Observable<string[]> {
-    return this.http.get<string[]>(`${this.apiUrl}/categories/suggest?q=${query}`, { headers: this.getHeaders() });
+    return this.http.get<string[]>(`${this.apiUrl}/categories/suggest?q=${encodeURIComponent(query)}`);
   }
 
   uploadReceipt(id: number, file: File): Observable<Expense> {
     const formData = new FormData();
     formData.append('file', file);
-    return this.http.post<Expense>(`${this.apiUrl}/${id}/receipt`, formData, { headers: this.getHeaders() });
+    return this.http.post<Expense>(`${this.apiUrl}/${id}/receipt`, formData);
   }
 
 }

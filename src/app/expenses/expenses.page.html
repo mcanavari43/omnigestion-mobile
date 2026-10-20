@@ -42,6 +42,10 @@
           </label>
         </div>
 
+        <ion-text color="danger" *ngIf="errorMessage">
+          <p>{{ errorMessage }}</p>
+        </ion-text>
+
         <ion-button expand="block" (click)="closeForm()" color="medium">Cancelar</ion-button>
         <ion-button expand="block" (click)="saveExpense()">Guardar</ion-button>
       </ion-content>

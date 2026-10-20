@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { IonContent, IonItem, IonInput, IonButton, IonText } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,18 +17,18 @@ export class HomePage {
   password = '';
   errorMessage = '';
 
-  constructor(private auth: Auth, private router: Router) {}
+  constructor(private auth: Auth, private router: Router, private cdr: ChangeDetectorRef) {}
 
   onLogin() {
     this.auth.login(this.username, this.password).subscribe({
-      next: (user) => {
-        console.log('Login exitoso:', user);
+      next: () => {
         this.errorMessage = '';
         this.router.navigate(['/tabs/stock']);
       },
       error: (err) => {
         console.error('Error de login:', err);
-        this.errorMessage = 'Usuario o contraseña incorrectos';
+        this.errorMessage = err.error?.message ?? 'Usuario o contraseña incorrectos';
+        this.cdr.detectChanges();
       }
     });
   }
