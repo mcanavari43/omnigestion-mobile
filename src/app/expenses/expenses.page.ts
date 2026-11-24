@@ -18,6 +18,8 @@ export class ExpensesPage implements OnInit {
   selectedFile: File | null = null;
   savedExpenseId: number | null = null;
   errorMessage = '';
+  // Blocks repeated taps on "Guardar" while a request is in flight (avoids duplicate expenses)
+  saving = false;
 
   constructor(
     private expenseService: ExpenseService,
@@ -52,9 +54,14 @@ export class ExpensesPage implements OnInit {
 
   closeForm() {
     this.showForm = false;
+    this.saving = false;
   }
 
   saveExpense() {
+    if (this.saving) {
+      return;
+    }
+    this.saving = true;
     this.errorMessage = '';
     // The expense was already created and only its receipt failed: retry the upload only
     if (this.savedExpenseId) {
@@ -74,7 +81,12 @@ export class ExpensesPage implements OnInit {
           this.loadExpenses();
         }
       },
-      error: (err) => console.error('Error al crear gasto:', err)
+      error: (err) => {
+        console.error('Error al crear gasto:', err);
+        this.saving = false;
+        this.errorMessage = err.error?.message ?? 'No se pudo registrar el gasto';
+        this.cdr.detectChanges();
+      }
     });
   }
 
@@ -86,6 +98,7 @@ export class ExpensesPage implements OnInit {
       },
       error: (err) => {
         this.savedExpenseId = expenseId;
+        this.saving = false;
         this.errorMessage = err.error?.message ?? 'No se pudo subir el comprobante';
         this.cdr.detectChanges();
         this.loadExpenses();

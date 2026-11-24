@@ -47,7 +47,7 @@
         </ion-text>
 
         <ion-button expand="block" (click)="closeForm()" color="medium">Cancelar</ion-button>
-        <ion-button expand="block" (click)="saveExpense()">Guardar</ion-button>
+        <ion-button expand="block" (click)="saveExpense()" [disabled]="saving">{{ saving ? 'Guardando...' : 'Guardar' }}</ion-button>
       </ion-content>
     </ng-template>
   </ion-modal>
