@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">omnigestion-mobile</string>
-    <string name="title_activity_main">omnigestion-mobile</string>
-    <string name="package_name">io.ionic.starter</string>
-    <string name="custom_url_scheme">io.ionic.starter</string>
+    <string name="app_name">OmniGestion Edge</string>
+    <string name="title_activity_main">OmniGestion Edge</string>
+    <string name="package_name">com.omnigestion.mobile</string>
+    <string name="custom_url_scheme">com.omnigestion.mobile</string>
 </resources>

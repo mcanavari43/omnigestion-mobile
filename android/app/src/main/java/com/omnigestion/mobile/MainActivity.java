@@ -1,4 +1,4 @@
-package io.ionic.starter;
+package com.omnigestion.mobile;
 
 import com.getcapacitor.BridgeActivity;
 
