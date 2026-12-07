@@ -32,6 +32,11 @@ export class Auth {
     );
   }
 
+  // The session lives only in memory: clearing the user is enough to log out
+  logout(): void {
+    this.currentUser = null;
+  }
+
   getToken(): string {
     return this.currentUser?.token ?? '';
   }
