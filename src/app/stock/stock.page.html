@@ -15,6 +15,36 @@
       <ion-badge [color]="stock.currentQuantity <= stock.minimumQuantity ? 'danger' : 'success'" slot="end">
         {{ stock.currentQuantity }}
       </ion-badge>
+      <ion-button *ngIf="canReceiveGoods()" class="btn-receive" slot="end" size="small" (click)="openReceiveForm(stock)">Ingresar</ion-button>
     </ion-item>
   </ion-list>
+
+  <ion-modal [isOpen]="stockToReceive !== null" (didDismiss)="closeReceiveForm()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Ingresar mercadería</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <h2>{{ stockToReceive?.productName }}</h2>
+        <p>Stock actual: {{ stockToReceive?.currentQuantity }}</p>
+        <ion-item>
+          <ion-input label="Cantidad" labelPlacement="floating" type="number" min="1" step="1" inputmode="numeric" [(ngModel)]="receiveQuantity"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input label="Motivo (opcional)" labelPlacement="floating" [(ngModel)]="receiveReason"></ion-input>
+        </ion-item>
+
+        <ion-text color="danger" *ngIf="errorMessage">
+          <p>{{ errorMessage }}</p>
+        </ion-text>
+
+        <ion-button expand="block" (click)="closeReceiveForm()" color="medium">Cancelar</ion-button>
+        <ion-button expand="block" class="btn-confirm-receive" (click)="confirmReceive()" [disabled]="saving">{{ saving ? 'Guardando...' : 'Confirmar ingreso' }}</ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-toast [isOpen]="successMessage !== ''" [message]="successMessage" [duration]="2000" (didDismiss)="successMessage = ''"></ion-toast>
 </ion-content>
