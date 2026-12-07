@@ -1,5 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBadge, IonButton, IonInput, IonModal, IonText, IonToast } from '@ionic/angular';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBadge, IonButton, IonInput, IonModal, IonText, IonToast, IonButtons } from '@ionic/angular';
+import { LogoutButton } from '../core/logout-button';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StockService, Stock } from '../core/stock';
@@ -10,7 +11,7 @@ import { environment } from '../../environments/environment';
   selector: 'app-stock',
   templateUrl: './stock.page.html',
   styleUrls: ['./stock.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBadge, IonButton, IonInput, IonModal, IonText, IonToast, CommonModule, FormsModule],
+  imports: [IonButtons, LogoutButton, IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBadge, IonButton, IonInput, IonModal, IonText, IonToast, CommonModule, FormsModule],
 })
 export class StockPage implements OnInit {
 
